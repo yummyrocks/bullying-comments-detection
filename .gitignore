@@ -10,3 +10,5 @@ wheels/
 .venv
 src/hasil_indobert/
 src/model_indobert_final/
+src/experiments/*/model/
+src/experiments/*/_checkpoints/

@@ -1,0 +1,105 @@
+{
+  "run_id": "minimal",
+  "display_name": "Minimal Preprocessing",
+  "description": "Only remove <USERNAME> / USERNAME and tidy extra spaces; keep original punctuation, symbols, and casing.",
+  "full_cleaning": false,
+  "use_slang_map": false,
+  "timestamp": "2026-12-06 19:00:43",
+  "device": "cuda",
+  "runtime_sec": 101.98,
+  "train_size": 1825,
+  "train_orig_size": 1758,
+  "train_aug_size": 67,
+  "test_size": 441,
+  "best_epoch": 4,
+  "best_eval_loss": 0.316055,
+  "accuracy": 0.9161,
+  "precision": 0.886555,
+  "recall": 0.954751,
+  "f1": 0.91939,
+  "final_epoch": 5,
+  "final_eval_loss": 0.321222,
+  "final_f1": 0.918455,
+  "confusion_matrix": [
+    [
+      193,
+      27
+    ],
+    [
+      10,
+      211
+    ]
+  ],
+  "false_positives": 27,
+  "false_negatives": 10,
+  "classification_report": "                  precision     recall   f1-score    support\n\nNon-Bullying (0)     0.9507     0.8773     0.9125        220\n    Bullying (1)     0.8866     0.9548     0.9194        221\n\n        accuracy                           0.9161        441\n       macro avg     0.9186     0.9160     0.9160        441\n    weighted avg     0.9186     0.9161     0.9160        441",
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6136770248413086,
+      "eval_loss": 0.3840695321559906,
+      "eval_accuracy": 0.8594104308390023,
+      "eval_precision": 0.8271604938271605,
+      "eval_recall": 0.9095022624434389,
+      "eval_f1": 0.8663793103448276
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3863897514343262,
+      "eval_loss": 0.34987953305244446,
+      "eval_accuracy": 0.8820861678004536,
+      "eval_precision": 0.8287937743190662,
+      "eval_recall": 0.9638009049773756,
+      "eval_f1": 0.891213389121339
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.26923877716064454,
+      "eval_loss": 0.3022923469543457,
+      "eval_accuracy": 0.8979591836734694,
+      "eval_precision": 0.9036697247706422,
+      "eval_recall": 0.8914027149321267,
+      "eval_f1": 0.89749430523918
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1972161293029785,
+      "eval_loss": 0.31605520844459534,
+      "eval_accuracy": 0.9160997732426304,
+      "eval_precision": 0.8865546218487395,
+      "eval_recall": 0.9547511312217195,
+      "eval_f1": 0.9193899782135075
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.15372188091278077,
+      "eval_loss": 0.32122206687927246,
+      "eval_accuracy": 0.9138321995464853,
+      "eval_precision": 0.8734693877551021,
+      "eval_recall": 0.9683257918552036,
+      "eval_f1": 0.9184549356223176
+    }
+  ],
+  "config": {
+    "model_name": "indolem/indobert-base-uncased",
+    "num_epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 4e-05,
+    "warmup_steps": 0.1,
+    "weight_decay": 0.01,
+    "label_smoothing_factor": 0.05,
+    "max_length": 128,
+    "test_size": 0.2,
+    "seed": 42,
+    "logging_steps": 25,
+    "use_augmentation": true,
+    "disable_tqdm": false
+  },
+  "artifacts": {
+    "model_dir": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/model",
+    "dataset_csv": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/dataset.csv",
+    "predictions_csv": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/predictions.csv",
+    "training_log": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/training_log.txt",
+    "eval_graph": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/eval_graph.png"
+  }
+}
