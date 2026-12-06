@@ -1,0 +1,5 @@
+run_id,display_name,full_cleaning,use_slang_map,train_size,test_size,best_epoch,accuracy,precision,recall,f1,best_eval_loss,false_positives,false_negatives,runtime_sec,model_dir
+minimal,Minimal Preprocessing,False,False,1825,441,4,0.9161,0.886555,0.954751,0.91939,0.316055,27,10,101.98,/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/model
+minimal_slang,Minimal + Slang Map,False,True,1825,441,5,0.9161,0.90708,0.927602,0.917226,0.340669,21,16,98.41,/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal_slang/model
+full,Full Preprocessing,True,False,1822,441,5,0.9161,0.889831,0.950226,0.919037,0.339985,26,11,77.95,/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/full/model
+full_slang,Full + Slang Map,True,True,1822,441,4,0.931973,0.924444,0.941176,0.932735,0.307448,17,13,79.46,/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/full_slang/model
