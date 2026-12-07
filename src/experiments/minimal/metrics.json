@@ -4,87 +4,87 @@
   "description": "Only remove <USERNAME> / USERNAME and tidy extra spaces; keep original punctuation, symbols, and casing.",
   "full_cleaning": false,
   "use_slang_map": false,
-  "timestamp": "2026-12-06 19:00:43",
+  "timestamp": "2026-12-07 11:42:07",
   "device": "cuda",
-  "runtime_sec": 101.98,
+  "runtime_sec": 100.06,
   "train_size": 1825,
   "train_orig_size": 1758,
   "train_aug_size": 67,
   "test_size": 441,
-  "best_epoch": 4,
-  "best_eval_loss": 0.316055,
-  "accuracy": 0.9161,
-  "precision": 0.886555,
-  "recall": 0.954751,
-  "f1": 0.91939,
+  "best_epoch": 5,
+  "best_eval_loss": 0.35924,
+  "accuracy": 0.907029,
+  "precision": 0.881356,
+  "recall": 0.941176,
+  "f1": 0.910284,
   "final_epoch": 5,
-  "final_eval_loss": 0.321222,
-  "final_f1": 0.918455,
+  "final_eval_loss": 0.35924,
+  "final_f1": 0.910284,
   "confusion_matrix": [
     [
-      193,
-      27
+      192,
+      28
     ],
     [
-      10,
-      211
+      13,
+      208
     ]
   ],
-  "false_positives": 27,
-  "false_negatives": 10,
-  "classification_report": "                  precision     recall   f1-score    support\n\nNon-Bullying (0)     0.9507     0.8773     0.9125        220\n    Bullying (1)     0.8866     0.9548     0.9194        221\n\n        accuracy                           0.9161        441\n       macro avg     0.9186     0.9160     0.9160        441\n    weighted avg     0.9186     0.9161     0.9160        441",
+  "false_positives": 28,
+  "false_negatives": 13,
+  "classification_report": "                  precision     recall   f1-score    support\n\nNon-Bullying (0)     0.9366     0.8727     0.9035        220\n    Bullying (1)     0.8814     0.9412     0.9103        221\n\n        accuracy                           0.9070        441\n       macro avg     0.9090     0.9070     0.9069        441\n    weighted avg     0.9089     0.9070     0.9069        441",
   "epoch_history": [
     {
       "epoch": 1,
-      "train_loss": 0.6136770248413086,
-      "eval_loss": 0.3840695321559906,
-      "eval_accuracy": 0.8594104308390023,
-      "eval_precision": 0.8271604938271605,
-      "eval_recall": 0.9095022624434389,
-      "eval_f1": 0.8663793103448276
+      "train_loss": 0.6101819038391113,
+      "eval_loss": 0.446416437625885,
+      "eval_accuracy": 0.8049886621315193,
+      "eval_precision": 0.8688524590163934,
+      "eval_recall": 0.7194570135746606,
+      "eval_f1": 0.787128712871287
     },
     {
       "epoch": 2,
-      "train_loss": 0.3863897514343262,
-      "eval_loss": 0.34987953305244446,
-      "eval_accuracy": 0.8820861678004536,
-      "eval_precision": 0.8287937743190662,
-      "eval_recall": 0.9638009049773756,
-      "eval_f1": 0.891213389121339
+      "train_loss": 0.3673901901245117,
+      "eval_loss": 0.36233970522880554,
+      "eval_accuracy": 0.8775510204081632,
+      "eval_precision": 0.8249027237354085,
+      "eval_recall": 0.9592760180995475,
+      "eval_f1": 0.8870292887029289
     },
     {
       "epoch": 3,
-      "train_loss": 0.26923877716064454,
-      "eval_loss": 0.3022923469543457,
-      "eval_accuracy": 0.8979591836734694,
-      "eval_precision": 0.9036697247706422,
-      "eval_recall": 0.8914027149321267,
-      "eval_f1": 0.89749430523918
+      "train_loss": 0.2451700448989868,
+      "eval_loss": 0.36558449268341064,
+      "eval_accuracy": 0.8843537414965986,
+      "eval_precision": 0.9086538461538461,
+      "eval_recall": 0.8552036199095022,
+      "eval_f1": 0.881118881118881
     },
     {
       "epoch": 4,
-      "train_loss": 0.1972161293029785,
-      "eval_loss": 0.31605520844459534,
-      "eval_accuracy": 0.9160997732426304,
-      "eval_precision": 0.8865546218487395,
-      "eval_recall": 0.9547511312217195,
-      "eval_f1": 0.9193899782135075
+      "train_loss": 0.2121768264770508,
+      "eval_loss": 0.36080971360206604,
+      "eval_accuracy": 0.9024943310657596,
+      "eval_precision": 0.8869565217391304,
+      "eval_recall": 0.9230769230769231,
+      "eval_f1": 0.9046563192904656
     },
     {
       "epoch": 5,
-      "train_loss": 0.15372188091278077,
-      "eval_loss": 0.32122206687927246,
-      "eval_accuracy": 0.9138321995464853,
-      "eval_precision": 0.8734693877551021,
-      "eval_recall": 0.9683257918552036,
-      "eval_f1": 0.9184549356223176
+      "train_loss": 0.14066654777526857,
+      "eval_loss": 0.3592401146888733,
+      "eval_accuracy": 0.9070294784580499,
+      "eval_precision": 0.8813559322033898,
+      "eval_recall": 0.9411764705882353,
+      "eval_f1": 0.9102844638949672
     }
   ],
   "config": {
     "model_name": "indolem/indobert-base-uncased",
     "num_epochs": 5,
-    "batch_size": 32,
-    "learning_rate": 4e-05,
+    "batch_size": 16,
+    "learning_rate": 3e-05,
     "warmup_steps": 0.1,
     "weight_decay": 0.01,
     "label_smoothing_factor": 0.05,
@@ -96,10 +96,10 @@
     "disable_tqdm": false
   },
   "artifacts": {
-    "model_dir": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/model",
-    "dataset_csv": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/dataset.csv",
-    "predictions_csv": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/predictions.csv",
-    "training_log": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/training_log.txt",
-    "eval_graph": "/home/aryas/.t3/worktrees/bullying-comments-detection/t3-28fd443c-eb8587fe219bfcb6/src/experiments/minimal/eval_graph.png"
+    "model_dir": "/home/aryas/repos/bullying-comments-detection/src/experiments/minimal/model",
+    "dataset_csv": "/home/aryas/repos/bullying-comments-detection/src/experiments/minimal/dataset.csv",
+    "predictions_csv": "/home/aryas/repos/bullying-comments-detection/src/experiments/minimal/predictions.csv",
+    "training_log": "/home/aryas/repos/bullying-comments-detection/src/experiments/minimal/training_log.txt",
+    "eval_graph": "/home/aryas/repos/bullying-comments-detection/src/experiments/minimal/eval_graph.png"
   }
 }
