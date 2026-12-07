@@ -1,19 +1,8 @@
-﻿# Exploratory Data Analysis (EDA)
-## Bullying Comments Detection
+﻿# Exploratory data analysis (EDA)
 
-Folder ini berisi proses Exploratory Data Analysis (EDA) terhadap dataset komentar Instagram yang digunakan dalam proyek Bullying Comments Detection.
+Folder ini memuat notebook dan hasil exploratory data analysis (EDA) untuk dataset komentar Instagram pada proyek Bullying Comments Detection. Analisis ini memeriksa struktur data, duplikasi dan konsistensi label, panjang komentar, serta frekuensi kata pada `src/ig_comment.csv` sebelum tahap preprocessing dan pelatihan model.
 
-EDA bertujuan memahami struktur dataset, kualitas data, distribusi kategori, karakteristik teks, dan pola frekuensi kata sebelum tahap preprocessing dan pemodelan.
-
-## 1. Ruang Lingkup
-
-Analisis dilakukan terhadap dataset asli:
-
-```text
-src/ig_comment.csv
-```
-
-## 2. Struktur Folder
+## Struktur folder
 
 ```text
 EDA/
@@ -28,7 +17,9 @@ EDA/
 └── README.md
 ```
 
-## 3. Dataset
+## Dataset
+
+Analisis ini memakai dataset asli di `src/ig_comment.csv`.
 
 | Informasi | Keterangan |
 |---|---|
@@ -36,15 +27,15 @@ EDA/
 | Lokasi | `src/ig_comment.csv` |
 | Jumlah baris | 2.300 |
 | Jumlah kolom | 3 |
-| Kolom utama | `Komentar`, `Kategori`, `severity` |
+| Kolom | `Komentar`, `Kategori`, `severity` |
 
 Distribusi kategori:
-- Bullying: 1.200 komentar.
-- Non-bullying: 1.100 komentar.
+- Bullying: 1.200 komentar
+- Non-bullying: 1.100 komentar
 
-## 4. Tahapan Analisis
+## Tahapan analisis
 
-Notebook mencakup tahapan berikut:
+Notebook `notebooks/EDA_Bullying_Comments.ipynb` menjalankan 13 tahap berikut:
 
 1. Pendahuluan dan konfigurasi project.
 2. Memuat dan memahami dataset.
@@ -60,30 +51,24 @@ Notebook mencakup tahapan berikut:
 12. Findings.
 13. Limitations.
 
-## 5. Hasil Analisis
-
-Hasil analisis tersedia pada folder berikut:
+## Hasil analisis
 
 ### Figures
 
-`outputs/figures/`
-
-Berisi 12 visualisasi hasil EDA, termasuk distribusi panjang teks, frekuensi kata, WordCloud, dan perbandingan karakteristik teks berdasarkan kategori.
+Folder `outputs/figures/` memuat 12 grafik hasil EDA, antara lain distribusi panjang teks, frekuensi kata, WordCloud, dan perbandingan teks per kategori.
 
 ### Reports
 
-`outputs/reports/`
-
-Berisi:
-- `EDA_REPORT.md`: ringkasan hasil EDA.
+Folder `outputs/reports/` memuat:
+- `EDA_REPORT.md` sebagai ringkasan hasil EDA.
 - File CSV frekuensi kata.
-- File CSV perbandingan frekuensi kata berdasarkan kategori.
+- File CSV perbandingan frekuensi kata per kategori.
 
-## 6. Environment
+## Environment
 
-EDA menggunakan virtual environment terpisah agar tidak mengganggu environment training utama.
+Notebook EDA memakai virtual environment terpisah di `src/EDA/.venv/` agar tidak bentrok dengan environment training utama. Interpreter Python ada di `src/EDA/.venv/Scripts/python.exe`.
 
-Library yang digunakan:
+Library yang dipakai:
 - pandas
 - numpy
 - matplotlib
@@ -94,15 +79,9 @@ Library yang digunakan:
 - openpyxl
 - Sastrawi
 
-Interpreter yang digunakan:
+## Menjalankan notebook
 
-```text
-src/EDA/.venv/Scripts/python.exe
-```
-
-## 7. Menjalankan Notebook
-
-Pastikan Python dan seluruh dependency EDA sudah terpasang.
+Pastikan Python dan semua library di atas sudah terpasang, lalu pastikan path dataset mengarah ke `src/ig_comment.csv`.
 
 Aktifkan virtual environment dari root repository:
 
@@ -116,20 +95,10 @@ Jalankan Jupyter:
 jupyter notebook src/EDA/notebooks/EDA_Bullying_Comments.ipynb
 ```
 
-Alternatifnya, buka notebook langsung melalui Visual Studio Code dan pilih interpreter:
+Jika memakai Visual Studio Code, buka `src/EDA/notebooks/EDA_Bullying_Comments.ipynb` dan pilih interpreter `src/EDA/.venv/Scripts/python.exe`.
 
-```text
-src/EDA/.venv/Scripts/python.exe
-```
+## Catatan
 
-Pastikan path dataset tetap mengarah ke:
-
-```text
-src/ig_comment.csv
-```
-
-## 8. Catatan
-
-- Dataset asli dipertahankan tanpa perubahan selama EDA.
-- Hasil filtering merupakan data turunan untuk eksplorasi.
-- Hasil analisis bersifat deskriptif dan bukan bukti bahwa kata tertentu secara mandiri menentukan kategori bullying.
+- Notebook ini tidak mengubah file `src/ig_comment.csv`.
+- Data hasil filtering hanya menjadi data turunan untuk eksplorasi di dalam notebook.
+- Hasil analisis hanya deskriptif. Kemunculan satu kata saja tidak membuktikan sebuah komentar termasuk bullying.
