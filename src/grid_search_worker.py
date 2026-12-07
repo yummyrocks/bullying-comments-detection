@@ -1,12 +1,14 @@
 import os
+from pathlib import Path
 
-# Set ROCm environment variables BEFORE importing torch
-os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
-os.environ.setdefault("HSA_ENABLE_SDMA", "0")
-os.environ.setdefault(
-    "PYTORCH_HIP_ALLOC_CONF",
-    "garbage_collection_threshold:0.6,max_split_size_mb:512,expandable_segments:True",
-)
+# Set ROCm environment variables BEFORE importing torch (AMD ROCm Linux hosts only)
+if not os.environ.get("COLAB_RELEASE_TAG") and Path("/dev/kfd").exists():
+    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
+    os.environ.setdefault("HSA_ENABLE_SDMA", "0")
+    os.environ.setdefault(
+        "PYTORCH_HIP_ALLOC_CONF",
+        "garbage_collection_threshold:0.6,max_split_size_mb:512,expandable_segments:True",
+    )
 
 import argparse
 import csv
@@ -15,7 +17,6 @@ import json
 import shutil
 import time
 from datetime import datetime
-from pathlib import Path
 
 import matplotlib
 

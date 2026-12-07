@@ -19,6 +19,7 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
+from .colab_utils import is_rocm_host
 from .metrics import (
     accuracy_score,
     classification_report,
@@ -39,7 +40,9 @@ DEFAULT_OUTPUT_ROOT = SRC_DIR / "experiments"
 
 
 def configure_rocm_env() -> None:
-    """Set ROCm allocator/override env vars before importing torch (matches main.ipynb)."""
+    """Set ROCm allocator/override env vars on AMD ROCm hosts before importing torch."""
+    if not is_rocm_host():
+        return
     os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
     os.environ.setdefault("HSA_ENABLE_SDMA", "0")
     os.environ.setdefault(

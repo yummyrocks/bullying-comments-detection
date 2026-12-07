@@ -2,10 +2,33 @@
 
 Klasifikasi komentar bullying Instagram berbahasa Indonesia menggunakan IndoBERT (`indolem/indobert-base-uncased`) yang di-fine-tune.
 
-## Prasyarat
+## Menjalankan di Google Colab
+
+Klik salah satu tombol di bawah untuk membuka notebook langsung di Google Colab (pilih **Runtime → Change runtime type → T4 GPU** untuk training):
+
+| Notebook | Deskripsi | Colab |
+| --- | --- | --- |
+| `src/main.ipynb` | Pipeline utama (preprocessing, fine-tuning IndoBERT, inferensi, grafik evaluasi) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yummyrocks/bullying-comments-detection/blob/master/src/main.ipynb) |
+| `src/preprocessing_experiment.ipynb` | Eksperimen ablasi 4 variasi preprocessing & perbandingan model | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yummyrocks/bullying-comments-detection/blob/master/src/preprocessing_experiment.ipynb) |
+| `src/EDA/notebooks/EDA_Bullying_Comments.ipynb` | Exploratory Data Analysis (EDA) dataset komentar | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yummyrocks/bullying-comments-detection/blob/master/src/EDA/notebooks/EDA_Bullying_Comments.ipynb) |
+
+Cell **Google Colab Setup** di bagian atas setiap notebook akan otomatis mengkloning repositori ini, memasang `requirements-colab.txt`, dan mengatur direktori kerja. Ubah `USE_GOOGLE_DRIVE = True` jika ingin menyimpan model dan hasil ke Google Drive.
+
+### Menjalankan via Google Colab CLI (`colab`)
+
+```bash
+colab new -s bullying-gpu --gpu T4
+colab exec -s bullying-gpu "!git clone https://github.com/yummyrocks/bullying-comments-detection.git /content/bullying-comments-detection"
+colab install -s bullying-gpu -r requirements-colab.txt
+colab exec -s bullying-gpu "!PYTHONPATH=/content/bullying-comments-detection/src python /content/bullying-comments-detection/src/run_preprocessing_experiments.py --preview-only"
+# Jangan lupa matikan VM setelah selesai:
+colab stop -s bullying-gpu
+```
+
+## Prasyarat (Lokal)
 
 - Linux (`x86_64`)
-- Python 3.13+
+- Python 3.11+
 - Package manager [`uv`](https://docs.astral.sh/uv/)
 - GPU AMD (ROCm 6.3) atau GPU NVIDIA (CUDA 12.8) — tetap bisa berjalan di CPU jika GPU tidak tersedia
 

@@ -1,5 +1,6 @@
 """IndoBERT Indonesian bullying comments detection & preprocessing experiment suite."""
 
+from .colab_utils import is_colab, is_rocm_host, setup_colab_env
 from .experiment import (
     DEFAULT_OUTPUT_ROOT,
     TrainConfig,
@@ -52,6 +53,8 @@ __all__ = [
     "compare_saved_models",
     "compute_metrics",
     "confusion_matrix",
+    "is_colab",
+    "is_rocm_host",
     "is_run_completed",
     "load_experiment_results",
     "load_raw_with_fixed_split",
@@ -61,6 +64,7 @@ __all__ = [
     "preview_preprocessing",
     "resolve_raw_dataset_path",
     "run_single_experiment",
+    "setup_colab_env",
     "stratified_split_indices",
     "stratified_train_test_split",
     "summarize_experiments",
