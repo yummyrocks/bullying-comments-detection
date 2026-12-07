@@ -13,28 +13,19 @@ Analisis dilakukan terhadap dataset asli:
 src/ig_comment.csv
 ```
 
-EDA ini tidak melakukan:
-- Training model.
-- Prediksi atau klasifikasi.
-- Augmentasi data.
-- Perubahan terhadap dataset asli.
-- Perubahan terhadap notebook training utama.
-
-Analisis filtering dan stopwords hanya dilakukan pada data turunan untuk keperluan eksplorasi.
-
 ## 2. Struktur Folder
 
 ```text
 EDA/
-â”œâ”€â”€ .venv/
-â”œâ”€â”€ notebooks/
-â”‚   â””â”€â”€ EDA_Bullying_Comments.ipynb
-â”œâ”€â”€ outputs/
-â”‚   â”œâ”€â”€ figures/
-â”‚   â””â”€â”€ reports/
-â”‚       â”œâ”€â”€ EDA_REPORT.md
-â”‚       â””â”€â”€ *.csv
-â””â”€â”€ README.md
+├── .venv/
+├── notebooks/
+│   └── EDA_Bullying_Comments.ipynb
+├── outputs/
+│   ├── figures/
+│   └── reports/
+│       ├── EDA_REPORT.md
+│       └── *.csv
+└── README.md
 ```
 
 ## 3. Dataset
@@ -66,10 +57,8 @@ Notebook mencakup tahapan berikut:
 9. Perbandingan frekuensi kata berdasarkan kategori.
 10. Analisis konteks kata.
 11. Analisis panjang token setelah filtering.
-12. Findings and Discussion.
+12. Findings.
 13. Limitations.
-14. Conclusion.
-15. Recommendations for Further Modeling.
 
 ## 5. Hasil Analisis
 
@@ -141,7 +130,6 @@ src/ig_comment.csv
 
 ## 8. Catatan
 
-- Folder `.venv/` merupakan environment lokal dan tidak perlu dimasukkan ke Git.
 - Dataset asli dipertahankan tanpa perubahan selama EDA.
 - Hasil filtering merupakan data turunan untuk eksplorasi.
 - Hasil analisis bersifat deskriptif dan bukan bukti bahwa kata tertentu secara mandiri menentukan kategori bullying.
