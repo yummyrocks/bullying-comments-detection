@@ -282,7 +282,7 @@ def preprocess_text(text: str, mode: str) -> str:
     # Step 2 (full runs only): exact full cleaning from src/main.ipynb
     if spec.full_cleaning:
         cleaned = cleaned.strip('"').lower()
-        cleaned = _NON_ALNUM_RE.sub(" ", cleaned)
+        cleaned = _NON_ALNUM_RE.sub("", cleaned)
         cleaned = _REPEAT_3PLUS_RE.sub(r"\1", cleaned)
 
     # Step 3 (slang_map runs only): normalize slang/abbreviations
