@@ -43,7 +43,7 @@ def configure_rocm_env() -> None:
     """Set ROCm allocator/override env vars on AMD ROCm hosts before importing torch."""
     if not is_rocm_host():
         return
-    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
+    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
     os.environ.setdefault("HSA_ENABLE_SDMA", "0")
     os.environ.setdefault(
         "PYTORCH_HIP_ALLOC_CONF",
