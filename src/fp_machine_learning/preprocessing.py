@@ -1,6 +1,6 @@
 """Preprocessing pipelines and dataset preparation for the 4 ablation experiments.
 
-Refers directly to src/main.ipynb for SLANG_MAP, full cleaning rules,
+Refers directly to src/train_one_model.ipynb for SLANG_MAP, full cleaning rules,
 short-comment augmentation lists, and default test samples.
 """
 
@@ -209,14 +209,14 @@ EXPERIMENTS: dict[str, ExperimentSpec] = {
         display_name="Full Preprocessing",
         full_cleaning=True,
         use_slang_map=False,
-        description="Full cleaning from main.ipynb (remove <USERNAME>, strip outer quotes, lowercase, remove URLs & non-alphanumeric, collapse 3+ repeated letters) without SLANG_MAP.",
+        description="Full cleaning from train_one_model.ipynb (remove <USERNAME>, strip outer quotes, lowercase, remove URLs & non-alphanumeric, collapse 3+ repeated letters) without SLANG_MAP.",
     ),
     "full_slang": ExperimentSpec(
         run_id="full_slang",
         display_name="Full + Slang Map",
         full_cleaning=True,
         use_slang_map=True,
-        description="Full cleaning + SLANG_MAP normalization (exact preprocess_bert pipeline from src/main.ipynb).",
+        description="Full cleaning + SLANG_MAP normalization (exact preprocess_bert pipeline from src/train_one_model.ipynb).",
     ),
 }
 
@@ -236,7 +236,7 @@ def apply_slang_map(text: str, slang_map: dict[str, str] | None = None) -> str:
     """Normalize slang tokens using word boundaries so punctuation is preserved.
 
     Checks exact lowercase match first, then falls back to collapsing repeated
-    letters (e.g. 'bangsatttt' / 'bgstt') just like src/main.ipynb.
+    letters (e.g. 'bangsatttt' / 'bgstt') just like src/train_one_model.ipynb.
     """
     mapping = SLANG_MAP if slang_map is None else slang_map
 
@@ -269,7 +269,7 @@ def preprocess_text(text: str, mode: str) -> str:
     cleaned = _URL_RE.sub("", cleaned)
 
 
-    # Step 2 (full runs only): exact full cleaning from src/main.ipynb
+    # Step 2 (full runs only): exact full cleaning from src/train_one_model.ipynb
     if spec.full_cleaning:
         cleaned = cleaned.strip('"').lower()
         cleaned = _NON_ALNUM_RE.sub("", cleaned)
@@ -381,7 +381,7 @@ def build_experiment_dataframe(
             drop=True
         )
 
-    # Deterministic shuffle of training split (matches src/main.ipynb)
+    # Deterministic shuffle of training split (matches src/train_one_model.ipynb)
     rng_aug = np.random.default_rng(random_state)
     perm = rng_aug.permutation(len(df_train))
     df_train = df_train.iloc[perm].reset_index(drop=True)

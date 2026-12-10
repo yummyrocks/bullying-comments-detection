@@ -36,7 +36,7 @@ from .preprocessing import (
 )
 
 SRC_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT_ROOT = SRC_DIR / "experiments"
+DEFAULT_OUTPUT_ROOT = SRC_DIR / "preprocessing_experiments"
 
 
 def configure_rocm_env() -> None:
@@ -53,7 +53,7 @@ def configure_rocm_env() -> None:
 
 @dataclass
 class TrainConfig:
-    """Training hyperparameters (defaults match src/main.ipynb)."""
+    """Training hyperparameters (defaults match src/train_one_model.ipynb)."""
 
     model_name: str = "indolem/indobert-base-uncased"
     num_epochs: int = 5
@@ -114,7 +114,7 @@ def log_training_results(
     config: TrainConfig,
     log_file: str | Path,
 ) -> Path:
-    """Write epoch-by-epoch metrics table (matching src/main.ipynb format)."""
+    """Write epoch-by-epoch metrics table (matching src/train_one_model.ipynb format)."""
     log_path = Path(log_file)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     spec = EXPERIMENTS[mode]
@@ -326,7 +326,7 @@ def run_single_experiment(
     train_dataset = Dataset.from_dict({**dict(train_encodings), "labels": y_train})
     test_dataset = Dataset.from_dict({**dict(test_encodings), "labels": y_test})
 
-    # 3. Initialize model & Trainer (exact configuration from src/main.ipynb)
+    # 3. Initialize model & Trainer (exact configuration from src/train_one_model.ipynb)
     set_seed(cfg.seed)
     t0 = time.perf_counter()
     model = AutoModelForSequenceClassification.from_pretrained(

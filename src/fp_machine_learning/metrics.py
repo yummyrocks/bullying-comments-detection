@@ -1,4 +1,4 @@
-"""Pure-NumPy evaluation metrics and stratified splitting (matching src/main.ipynb)."""
+"""Pure-NumPy evaluation metrics and stratified splitting (matching src/train_one_model.ipynb)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import numpy as np
 
 
 def stratified_train_test_split(X, y, test_size: float = 0.2, random_state: int = 42):
-    """Stratified train/test split using NumPy only (identical to src/main.ipynb)."""
+    """Stratified train/test split using NumPy only (identical to src/train_one_model.ipynb)."""
     rng = np.random.default_rng(random_state)
     y_arr = np.asarray(y)
     train_idx = []

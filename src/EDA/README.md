@@ -66,7 +66,7 @@ Folder `outputs/reports/` memuat:
 
 ## Environment
 
-Notebook EDA memakai virtual environment terpisah di `src/EDA/.venv/` agar tidak bentrok dengan environment training utama. Interpreter Python ada di `src/EDA/.venv/Scripts/python.exe`.
+Notebook EDA dapat dijalankan di **Google Colab** (melalui cell *Google Colab Setup* di bagian atas notebook), memakai environment utama proyek (`uv`), atau memakai virtual environment terpisah di `src/EDA/.venv/` agar tidak bentrok dengan environment training utama.
 
 Library yang dipakai:
 - pandas

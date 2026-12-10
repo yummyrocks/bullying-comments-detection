@@ -1,10 +1,10 @@
 """Easy CLI runner for the 4 preprocessing ablation experiments.
 
-Runs (each saves its own fine-tuned model under src/experiments/<run_id>/model/):
+Runs (each saves its own fine-tuned model under src/preprocessing_experiments/<run_id>/model/):
   1. minimal        - Minimal preprocessing (only remove <USERNAME> / USERNAME)
   2. minimal_slang  - Minimal preprocessing + SLANG_MAP
-  3. full           - Full preprocessing (main.ipynb cleaning without SLANG_MAP)
-  4. full_slang     - Full preprocessing + SLANG_MAP (exact main.ipynb pipeline)
+  3. full           - Full preprocessing (train_one_model.ipynb cleaning without SLANG_MAP)
+  4. full_slang     - Full preprocessing + SLANG_MAP (exact train_one_model.ipynb pipeline)
 
 By default, each run executes in a fresh worker subprocess so ROCm/CUDA VRAM is
 completely released between runs and completed runs are never lost on crashes.
@@ -66,25 +66,25 @@ def build_parser() -> argparse.ArgumentParser:
         "--epochs",
         type=int,
         default=5,
-        help="Number of training epochs (default: 5, matching src/main.ipynb).",
+        help="Number of training epochs (default: 5, matching src/train_one_model.ipynb).",
     )
     parser.add_argument(
         "--batch-size",
         type=int,
         default=32,
-        help="Train/eval batch size (default: 32, matching src/main.ipynb).",
+        help="Train/eval batch size (default: 32, matching src/train_one_model.ipynb).",
     )
     parser.add_argument(
         "--lr",
         type=float,
         default=4e-5,
-        help="Learning rate (default: 4e-5, matching src/main.ipynb).",
+        help="Learning rate (default: 4e-5, matching src/train_one_model.ipynb).",
     )
     parser.add_argument(
         "--warmup-steps",
         type=float,
         default=0.1,
-        help="Warmup steps / ratio (default: 0.1, matching src/main.ipynb).",
+        help="Warmup steps / ratio (default: 0.1, matching src/train_one_model.ipynb).",
     )
     parser.add_argument(
         "--seed",
